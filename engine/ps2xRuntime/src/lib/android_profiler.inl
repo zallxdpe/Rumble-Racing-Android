@@ -26,7 +26,13 @@ static void Handler(int, siginfo_t *, void *uc)
     if (i >= samples.size()) return;
     const auto &m = static_cast<ucontext_t *>(uc)->uc_mcontext;
     timespec now; clock_gettime(CLOCK_MONOTONIC, &now); // pad = milliseconds, to find a single slow moment
+#if defined(__aarch64__)
     samples[i] = {m.pc, m.regs[30], uint32_t(syscall(SYS_gettid)), uint32_t(uint64_t(now.tv_sec) * 1000 + now.tv_nsec / 1000000)};
+#elif defined(__arm__)
+    samples[i] = {m.arm_pc, m.arm_lr, uint32_t(syscall(SYS_gettid)), uint32_t(uint64_t(now.tv_sec) * 1000 + now.tv_nsec / 1000000)};
+#else
+    (void)m; samples[i] = {0, 0, uint32_t(syscall(SYS_gettid)), uint32_t(uint64_t(now.tv_sec) * 1000 + now.tv_nsec / 1000000)};
+#endif
 }
 static int FindBase(dl_phdr_info *info, size_t, void *out)
 {

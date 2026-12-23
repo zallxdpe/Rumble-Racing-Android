@@ -14,9 +14,10 @@
  * limitations under the License.
  */
 
-// Bundled copy of the Android NDK r28c header
-// sources/android/native_app_glue/android_native_app_glue.h, so the build does not depend on a
-// hardcoded Windows NDK path. The matching android_native_app_glue.c is compiled by raylib.
+// Bundled declarations from the Android NDK r28c header
+// sources/android/native_app_glue/android_native_app_glue.h (AOSP, Apache-2.0), so the build
+// does not depend on a hardcoded Windows NDK path. The matching android_native_app_glue.c is
+// compiled by raylib.
 
 #pragma once
 

@@ -11,9 +11,10 @@ require AArch64. See upstream issue #1 for the request.
   byte table shuffle via `vtbl2_u8`, scalar `_mm_div_ps` / `_mm_sqrt_ps` (ARMv7 NEON has no
   vector divide or square root), and `_mm_movemask_ps` via `vpadd_u32`. The AArch64 paths keep
   their original instructions.
-- `android/shim/android_native_app_glue.h`: now the real NDK r28c glue header bundled in
-  the repo, instead of an include of `D:/AndroidSDK/.../android_native_app_glue.h`. The
-  matching `android_native_app_glue.c` is already compiled by raylib's Android build.
+- `android/shim/android_native_app_glue.h`: bundled declarations from the NDK r28c glue
+  header (Apache-2.0, struct layout and prototypes unchanged) instead of an include of
+  `D:/AndroidSDK/.../android_native_app_glue.h`. The matching `android_native_app_glue.c` is
+  already compiled by raylib's Android build.
 - `engine/ps2xRuntime/src/lib/android_profiler.inl`: read `arm_pc` / `arm_lr` from the ARM32
   `sigcontext` (AArch64 uses `pc` / `regs[30]`).
 
